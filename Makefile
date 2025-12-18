@@ -16,7 +16,7 @@ build/kernel.bin: src/grub/entry.S src/grub/kernel.c
 
 iso: build/kernel.bin
 	mkdir -p iso/boot/grub
-	cp build/kernel.bin iso/boot/
+	cp build/kernel.elf iso/boot/
 	cp iso/grub.cfg iso/boot/grub/
 	grub-mkrescue -o mini-os.iso iso
 
