@@ -21,7 +21,7 @@ iso: build/kernel.bin
 	grub-mkrescue -o mini-os.iso iso
 
 run: iso
-	qemu-system-x86_64 -cdrom mini-os.iso -m 512M -serial stdio
+	qemu-system-x86_64 -cdrom mini-os.iso -m 512M
 
 clean:
 	rm -rf build mini-os.iso iso/boot

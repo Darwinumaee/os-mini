@@ -70,13 +70,17 @@ static inline uint8_t inb(uint16_t port){
  * Método: bloqueante, espera bit 0 de status = 1 (output buffer full).
  */
 char scancode_to_ascii(uint8_t sc){
-    /* Mapa simplificado para teclas alfanuméricas (sin shift handling) */
-    static const char map[256] = {
-        0, 27, '1','2','3','4','5','6','7','8','9','0','-','=',0, 0,
-        'q','w','e','r','t','y','u','i','o','p','[',']',0, '\n',0,'a',
-        's','d','f','g','h','j','k','l',';','\'','`',0,'\\','z','x','c','v','b','n','m',',','.','/',0,'*',0,' ',0
+    /*
+     * Mapa de scancodes PS/2 Set 1
+     * Teclado Español (ISO)
+     * Solo minúsculas, sin Shift ni AltGr
+     */
+
+    static const char map[128] = {
+        0,27,'1','2','3','4','5','6','7','8','9','0','\'','¡','\b','\t','q','w','e','r','t','y','u','i','o','p','`','+', '\n',0,'a','s','d','f','g','h','j','k','l','ñ','´','º',0,'<','z','x','c','v','b','n','m',',','.','-',  0,'*', 0,' ', 0
     };
-    if(sc < 256) return map[sc];
+    if(sc < 128)
+        return map[sc];
     return 0;
 }
 
@@ -94,7 +98,7 @@ char read_key(){
             if(c) return c;
         }
         /* pausa ligera para no quemar CPU */
-        __asm__ __volatile__("hlt");
+       // __asm__ __volatile__("hlt");
     }
 }
 
